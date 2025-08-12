@@ -1,0 +1,200 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+  <AutoRefresh>0</AutoRefresh>
+  <DataSources>
+    <DataSource Name="DataSource">
+      <ConnectionProperties>
+        <DataProvider>SQL</DataProvider>
+        <ConnectString />
+      </ConnectionProperties>
+      <rd:SecurityType>None</rd:SecurityType>
+    </DataSource>
+  </DataSources>
+  <ReportSections>
+    <ReportSection>
+      <Body>
+        <Height>2in</Height>
+        <Style />
+      </Body>
+      <Width>6.5in</Width>
+      <Page>
+        <Style />
+      </Page>
+    </ReportSection>
+  </ReportSections>
+  <Code>Public Function BlankZero(ByVal Value As Decimal)
+    if Value = 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankPos(ByVal Value As Decimal)
+    if Value &gt; 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankZeroAndPos(ByVal Value As Decimal)
+    if Value &gt;= 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankNeg(ByVal Value As Decimal)
+    if Value &lt; 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankNegAndZero(ByVal Value As Decimal)
+    if Value &lt;= 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+</Code>
+  <Language>=User!Language</Language>
+  <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
+  <rd:ReportUnitType>Inch</rd:ReportUnitType>
+  <rd:ReportID>0eeb6585-38ae-40f1-885b-8d50088d51b4</rd:ReportID>
+  <DataSets>
+    <DataSet Name="DataSet_Result">
+      <Fields>
+        <Field Name="No_Vendor">
+          <DataField>No_Vendor</DataField>
+        </Field>
+        <Field Name="Name_Vendor">
+          <DataField>Name_Vendor</DataField>
+        </Field>
+        <Field Name="FiltroFecha">
+          <DataField>FiltroFecha</DataField>
+        </Field>
+        <Field Name="LblFechaPedido">
+          <DataField>LblFechaPedido</DataField>
+        </Field>
+        <Field Name="LblFechaRegistro">
+          <DataField>LblFechaRegistro</DataField>
+        </Field>
+        <Field Name="LblImporte">
+          <DataField>LblImporte</DataField>
+        </Field>
+        <Field Name="LblNoDocumento">
+          <DataField>LblNoDocumento</DataField>
+        </Field>
+        <Field Name="LblPedidos">
+          <DataField>LblPedidos</DataField>
+        </Field>
+        <Field Name="LblPedidosPorAlbaranes">
+          <DataField>LblPedidosPorAlbaranes</DataField>
+        </Field>
+        <Field Name="LblProveedor">
+          <DataField>LblProveedor</DataField>
+        </Field>
+        <Field Name="LblTotalPedidos">
+          <DataField>LblTotalPedidos</DataField>
+        </Field>
+        <Field Name="LblTotalPedidosporAlbaranes">
+          <DataField>LblTotalPedidosporAlbaranes</DataField>
+        </Field>
+        <Field Name="Logo">
+          <DataField>Logo</DataField>
+        </Field>
+        <Field Name="LblTotalesProveedore">
+          <DataField>LblTotalesProveedore</DataField>
+        </Field>
+        <Field Name="MostrarDetalle">
+          <DataField>MostrarDetalle</DataField>
+        </Field>
+        <Field Name="No_AlbaranCompra">
+          <DataField>No_AlbaranCompra</DataField>
+        </Field>
+        <Field Name="No_AlbaranCompraCaption">
+          <DataField>No_AlbaranCompraCaption</DataField>
+        </Field>
+        <Field Name="BuyfromVendorNo_AlbaranCompra">
+          <DataField>BuyfromVendorNo_AlbaranCompra</DataField>
+        </Field>
+        <Field Name="BuyfromVendorNo_AlbaranCompraCaption">
+          <DataField>BuyfromVendorNo_AlbaranCompraCaption</DataField>
+        </Field>
+        <Field Name="BuyfromVendorName_AlbaranCompra">
+          <DataField>BuyfromVendorName_AlbaranCompra</DataField>
+        </Field>
+        <Field Name="BuyfromVendorName_AlbaranCompraCaption">
+          <DataField>BuyfromVendorName_AlbaranCompraCaption</DataField>
+        </Field>
+        <Field Name="OrderDate_AlbaranCompra">
+          <DataField>OrderDate_AlbaranCompra</DataField>
+        </Field>
+        <Field Name="OrderDate_AlbaranCompraCaption">
+          <DataField>OrderDate_AlbaranCompraCaption</DataField>
+        </Field>
+        <Field Name="PostingDate_AlbaranCompra">
+          <DataField>PostingDate_AlbaranCompra</DataField>
+        </Field>
+        <Field Name="PostingDate_AlbaranCompraCaption">
+          <DataField>PostingDate_AlbaranCompraCaption</DataField>
+        </Field>
+        <Field Name="OrderNo_AlbaranCompra">
+          <DataField>OrderNo_AlbaranCompra</DataField>
+        </Field>
+        <Field Name="OrderNo_AlbaranCompraCaption">
+          <DataField>OrderNo_AlbaranCompraCaption</DataField>
+        </Field>
+        <Field Name="total">
+          <DataField>total</DataField>
+        </Field>
+        <Field Name="totalFormat">
+          <DataField>totalFormat</DataField>
+        </Field>
+        <Field Name="No_PedidoCompra">
+          <DataField>No_PedidoCompra</DataField>
+        </Field>
+        <Field Name="No_PedidoCompraCaption">
+          <DataField>No_PedidoCompraCaption</DataField>
+        </Field>
+        <Field Name="BuyfromVendorNo_PedidoCompra">
+          <DataField>BuyfromVendorNo_PedidoCompra</DataField>
+        </Field>
+        <Field Name="BuyfromVendorNo_PedidoCompraCaption">
+          <DataField>BuyfromVendorNo_PedidoCompraCaption</DataField>
+        </Field>
+        <Field Name="BuyfromVendorName_PedidoCompra">
+          <DataField>BuyfromVendorName_PedidoCompra</DataField>
+        </Field>
+        <Field Name="BuyfromVendorName_PedidoCompraCaption">
+          <DataField>BuyfromVendorName_PedidoCompraCaption</DataField>
+        </Field>
+        <Field Name="OrderDate_PedidoCompra">
+          <DataField>OrderDate_PedidoCompra</DataField>
+        </Field>
+        <Field Name="OrderDate_PedidoCompraCaption">
+          <DataField>OrderDate_PedidoCompraCaption</DataField>
+        </Field>
+        <Field Name="PostingDate_PedidoCompra">
+          <DataField>PostingDate_PedidoCompra</DataField>
+        </Field>
+        <Field Name="PostingDate_PedidoCompraCaption">
+          <DataField>PostingDate_PedidoCompraCaption</DataField>
+        </Field>
+        <Field Name="Amount_PedidoCompraCaption">
+          <DataField>Amount_PedidoCompraCaption</DataField>
+        </Field>
+        <Field Name="Amount_PedidoCompra">
+          <DataField>Amount_PedidoCompra</DataField>
+        </Field>
+        <Field Name="Amount_PedidoCompraFormat">
+          <DataField>Amount_PedidoCompraFormat</DataField>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>DataSource</DataSourceName>
+        <CommandText />
+      </Query>
+    </DataSet>
+  </DataSets>
+</Report>

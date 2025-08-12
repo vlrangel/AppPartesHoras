@@ -1,0 +1,23 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+
+        {
+            "name": "Microsoft cloud sandbox",
+            "request": "launch",
+            "type": "al",
+            "tenant": "ccfc82ea-80ca-49b8-9e32-cca1e059073d", //RADYAL
+            // "environmentName": "DesarrolloRadialSanboxDic23",
+            //ccfc82ea-80ca-49b8-9e32-cca1e059073d/BD_Desarrollo
+            "environmentName": "UAT_RADIAL",
+            "environmentType": "Sandbox",
+            "startupObjectId": 22,
+            "startupObjectType": "Page",
+            "breakOnError": "All",
+            "launchBrowser": true,
+            "enableLongRunningSqlStatements": true,
+            "enableSqlInformationDebugger": true,
+            "schemaUpdateMode": "ForceSync"
+        }
+    ]
+}
