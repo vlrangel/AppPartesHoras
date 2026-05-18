@@ -49,6 +49,8 @@ pageextension 50600 "WAPP_TimeSheet_Card" extends "WAPP TimeSheet Card" //50252 
                     jobTaskNo: Code[20];
                     jobHour: Decimal;
                     jobType: Code[20];
+                    jobStartTime: Time;
+                    jobEndTime: Time;
                     recResCapacity: Record "Res. Capacity Entry";
                     fromDate: Date;
                     untilDate: Date;
@@ -73,6 +75,8 @@ pageextension 50600 "WAPP_TimeSheet_Card" extends "WAPP TimeSheet Card" //50252 
                         //obtiene el proyecto asignado en el día
                         jobNo := '';
                         jobTaskNo := '';
+                        jobStartTime := 0T;
+                        jobEndTime := 0T;
                         isHoliday := false;
                         recResourceJobs.Reset();
                         recResourceJobs.SetRange("Resource No.", Rec."Resource No.");
@@ -84,6 +88,8 @@ pageextension 50600 "WAPP_TimeSheet_Card" extends "WAPP TimeSheet Card" //50252 
                             jobHour := recResourceJobs.Hours;
                             jobType := recResourceJobs."Activity Code";
                             WorkTypeCod := recResourceJobs."Work Type Code";
+                            jobStartTime := recResourceJobs."Start Time";
+                            jobEndTime := recResourceJobs."End Time";
                         end;
 
 
@@ -121,13 +127,15 @@ pageextension 50600 "WAPP_TimeSheet_Card" extends "WAPP TimeSheet Card" //50252 
 
                             if (rec."Fines De Semana" = false) and (isHoliday = true) then begin
                                 recTSLine.Validate("Hours", 0);
-
+                                recTSLine.Validate("Start Time", 0T);
+                                recTSLine.Validate("End Time", 0T);
                             end else begin
-
                                 if jobHour = 0 then begin
                                     recTSLine.Validate("Hours", dHours);
                                 end else
                                     recTSLine.Validate("Hours", jobHour);
+                                recTSLine.Validate("Start Time", jobStartTime);
+                                recTSLine.Validate("End Time", jobEndTime);
                             end;
                             recTSLine.Modify(true);
                         end
@@ -137,13 +145,15 @@ pageextension 50600 "WAPP_TimeSheet_Card" extends "WAPP TimeSheet Card" //50252 
                             recTSLine.Validate("Date", iterDate);
                             if (rec."Fines De Semana" = false) and (isHoliday = true) then begin
                                 recTSLine.Validate("Hours", 0);
-
+                                recTSLine.Validate("Start Time", 0T);
+                                recTSLine.Validate("End Time", 0T);
                             end else begin
-
                                 if jobHour = 0 then begin
                                     recTSLine.Validate("Hours", dHours);
                                 end else
                                     recTSLine.Validate("Hours", jobHour);
+                                recTSLine.Validate("Start Time", jobStartTime);
+                                recTSLine.Validate("End Time", jobEndTime);
                             end;
 
                             recTSLine.Validate("Job No.", jobNo);

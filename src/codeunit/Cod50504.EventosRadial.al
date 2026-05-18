@@ -263,6 +263,8 @@ codeunit 50504 EventosRadial
         jobTaskNo: Code[20];
         jobHour: Decimal;
         jobType: Code[20];
+        jobStartTime: Time;
+        jobEndTime: Time;
         recResCapacity: Record "Res. Capacity Entry";
         fromDate: Date;
         untilDate: Date;
@@ -288,6 +290,8 @@ codeunit 50504 EventosRadial
             isHoliday := false;
             jobNo := '';
             jobTaskNo := '';
+            jobStartTime := 0T;
+            jobEndTime := 0T;
             recResourceJobs.Reset();
             recResourceJobs.SetRange("Resource No.", pCabParte."Resource No.");
             recResourceJobs.SetFilter("From Date", '..%1', iterDate);
@@ -298,6 +302,8 @@ codeunit 50504 EventosRadial
                 jobHour := recResourceJobs.Hours;
                 jobType := recResourceJobs."Activity Code";
                 WorkTypeCod := recResourceJobs."Work Type Code";
+                jobStartTime := recResourceJobs."Start Time";
+                jobEndTime := recResourceJobs."End Time";
             end;
 
             // if rec.Festivos = false then
@@ -338,13 +344,15 @@ codeunit 50504 EventosRadial
 
                 if (pCabParte."Fines De Semana" = false) and (isHoliday = true) then begin
                     recTSLine.Validate("Hours", 0);
-
+                    recTSLine.Validate("Start Time", 0T);
+                    recTSLine.Validate("End Time", 0T);
                 end else begin
-
                     if jobHour = 0 then begin
                         recTSLine.Validate("Hours", dHours);
                     end else
                         recTSLine.Validate("Hours", jobHour);
+                    recTSLine.Validate("Start Time", jobStartTime);
+                    recTSLine.Validate("End Time", jobEndTime);
                 end;
                 recTSLine.Modify(true);
             end
@@ -354,13 +362,15 @@ codeunit 50504 EventosRadial
                 recTSLine.Validate("Date", iterDate);
                 if (pCabParte."Fines De Semana" = false) and (isHoliday = true) then begin
                     recTSLine.Validate("Hours", 0);
-
+                    recTSLine.Validate("Start Time", 0T);
+                    recTSLine.Validate("End Time", 0T);
                 end else begin
-
                     if jobHour = 0 then begin
                         recTSLine.Validate("Hours", dHours);
                     end else
                         recTSLine.Validate("Hours", jobHour);
+                    recTSLine.Validate("Start Time", jobStartTime);
+                    recTSLine.Validate("End Time", jobEndTime);
                 end;
 
                 recTSLine.Validate("Job No.", jobNo);

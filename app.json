@@ -2,7 +2,7 @@
   "id": "7b9c58b5-a65c-42f9-b77f-61cae514a41d",
   "name": "ParteHoras",
   "publisher": "MaybeCloud",
-  "version": "1.0.0.30",
+  "version": "1.0.0.31",
   "brief": "",
   "description": "",
   "privacyStatement": "",
@@ -15,13 +15,13 @@
       "id": "dbfd5720-e41b-4e84-8a65-3868702c0663",      
       "publisher": "MaybeCloud",
       "name": "MaybeCloud WebApp",
-      "version": "1.0.0.8"
+      "version": "1.0.0.9"
     }
 
   ],
   "screenshots": [],
-  "platform": "1.0.0.0",
-  "application": "21.0.0.0",
+  "platform": "27.0.0.0",
+  "application": "27.0.0.0",
   "idRanges": [
     {
       "from": 50504,
@@ -34,6 +34,6 @@
     "includeSourceInSymbolFile": true
     
   },
-  "runtime": "10.0",
+  "runtime": "16.0",
   "features": ["TranslationFile", "GenerateCaptions" ]
 }
